@@ -12,7 +12,7 @@ import { achievements, certifications, education, experience, profile, projects,
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <Nav />
       <Hero />
 
@@ -125,7 +125,7 @@ export default function Home() {
                 </div>
                 <div className="mt-6 flex gap-3">
                   <Button asChild variant="outline">
-                    <a href={profile.github} target="_blank" rel="noreferrer">
+                    <a href={profile.github} target="_blank" rel="noopener noreferrer">
                       <Github className="h-4 w-4" />
                       GitHub Profile
                     </a>

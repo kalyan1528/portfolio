@@ -9,19 +9,37 @@ import { profile } from "@/lib/resume-data";
 export function Hero() {
   return (
     <section id="home" className="relative min-h-screen overflow-hidden pt-24">
-      <Image
-        src="/ai-portfolio-hero.png"
-        alt=""
-        aria-hidden
-        priority
-        fill
-        sizes="100vw"
-        className="object-cover opacity-20"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/65 via-background/80 to-background" />
+      <picture aria-hidden>
+        <source
+          type="image/avif"
+          srcSet="/ai-portfolio-hero-1920.avif 1920w, /ai-portfolio-hero-1200.avif 1200w, /ai-portfolio-hero-800.avif 800w"
+          sizes="100vw"
+        />
+        <source
+          type="image/webp"
+          srcSet="/ai-portfolio-hero-1920.webp 1920w, /ai-portfolio-hero-1200.webp 1200w, /ai-portfolio-hero-800.webp 800w"
+          sizes="100vw"
+        />
+        <img
+          src="/ai-portfolio-hero.png"
+          alt=""
+          aria-hidden
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 pointer-events-none"
+          style={{
+            // preserve layout similar to previous `fill`
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+          }}
+        />
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-b from-background/65 via-background/80 to-background pointer-events-none" />
       <motion.div
         aria-hidden
-        className="absolute left-1/2 top-28 h-[420px] w-[420px] -translate-x-1/2 rounded-full border border-cyan/20 bg-cyan/10 blur-3xl"
+        className="absolute left-1/2 top-20 h-[240px] w-[240px] -translate-x-1/2 rounded-full border border-cyan/20 bg-cyan/10 blur-3xl md:h-[420px] md:w-[420px] md:top-28"
         animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />

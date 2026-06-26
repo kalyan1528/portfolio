@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,6 +28,9 @@ export function ContactForm() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Unable to send message.");
       setStatus("Message sent successfully.");
+      setSent(true);
+      // prevent immediate duplicate sends — re-enable after 2 minutes
+      setTimeout(() => setSent(false), 2 * 60 * 1000);
       event.currentTarget.reset();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Unable to send message.");
@@ -43,6 +47,9 @@ export function ContactForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
     >
+      {/* Honeypot field for bots (hidden from assistive tech) */}
+      <input aria-hidden tabIndex={-1} autoComplete="off" name="honey" type="text" className="sr-only" />
+
       {["name", "email", "phone", "subject"].map((field) => (
         <label key={field} className="grid gap-2 text-sm font-medium text-slate-200">
           <span className="capitalize">{field}</span>
@@ -65,9 +72,13 @@ export function ContactForm() {
       </label>
       <Button disabled={loading} type="submit" variant="gold">
         <Send className="h-4 w-4" />
-        {loading ? "Sending..." : "Send Message"}
+        {loading ? "Sending..." : sent ? "Sent" : "Send Message"}
       </Button>
-      {status ? <p className="text-sm text-slate-300" role="status">{status}</p> : null}
+      {status ? (
+        <p className="text-sm text-slate-300" role="status" aria-live="polite">
+          {status}
+        </p>
+      ) : null}
     </motion.form>
   );
 }

@@ -20,6 +20,25 @@ body {
   color: #f8fafc;
 }
 
+/* Prevent horizontal scroll on small devices caused by positioned elements */
+body {
+  overflow-x: hidden;
+}
+
+/* Make media elements responsive */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Improve touch responsiveness on interactive elements */
+a,
+button {
+  touch-action: manipulation;
+}
+
 ::selection {
   background: rgba(68, 215, 201, 0.35);
 }

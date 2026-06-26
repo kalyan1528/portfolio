@@ -6,7 +6,9 @@
     "dev": "npm run dev --workspace frontend",
     "dev:frontend": "npm run dev --workspace frontend",
     "dev:backend": "npm run dev --workspace backend",
+    "dev:open": "node scripts/open-dev.js",
     "build": "npm run build --workspace frontend",
+    "optimize-images": "node scripts/optimize-images.js",
     "start:backend": "npm run start --workspace backend"
   },
   "workspaces": [

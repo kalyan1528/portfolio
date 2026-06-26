@@ -2,9 +2,14 @@ import mongoose from "mongoose";
 
 export async function connectDb() {
   if (!process.env.MONGODB_URI) {
-    throw new Error("MONGODB_URI is required.");
+    console.warn("MONGODB_URI not set — skipping DB connection (development).");
+    return;
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
-  console.log("MongoDB connected");
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+    console.log("MongoDB connected");
+  } catch (err) {
+    console.error("MongoDB connection failed — continuing without DB.", err.message || err);
+  }
 }

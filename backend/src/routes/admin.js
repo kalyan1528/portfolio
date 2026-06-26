@@ -15,8 +15,12 @@ adminRouter.post("/admin/login", (req, res) => {
   if (username !== process.env.ADMIN_USERNAME || !passwordMatches) {
     return res.status(401).json({ message: "Invalid admin credentials." });
   }
+  const jwtSecret = process.env.JWT_SECRET || "dev-jwt-secret";
+  if (!process.env.JWT_SECRET) {
+    console.warn("JWT_SECRET not set — using development default. Set JWT_SECRET in production.");
+  }
 
-  const token = jwt.sign({ username }, process.env.JWT_SECRET, { expiresIn: "8h" });
+  const token = jwt.sign({ username }, jwtSecret, { expiresIn: "8h" });
   res.json({ token });
 });
 
